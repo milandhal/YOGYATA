@@ -1,4 +1,4 @@
-# YOGYATA - AI Resume Checker & Roaster
+# YOGYATA - AI Resume Checker
 
 YOGYATA is a full-stack, AI-powered resume analysis application that evaluates resumes against ATS standards, provides actionable score breakdowns, suggests bullet point rewrites, and roasts resumes with AI-generated insights.
 
