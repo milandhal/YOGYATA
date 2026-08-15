@@ -1,151 +1,102 @@
-# YOGYATA – AI Resume Analyzer & ATS Optimizer
+# YOGYATA - AI Resume Checker & Roaster
 
-YOGYATA is a full-stack AI-powered Resume Analysis and ATS Optimization platform designed to help job seekers evaluate, improve, and track their resumes.
-
-The application uses Google Gemini AI to analyze uploaded resumes, identify ATS-related issues, detect missing keywords, evaluate resume quality, and generate improved bullet points. Users can also maintain multiple resume versions and monitor their ATS score progression through an interactive dashboard.
+YOGYATA is a full-stack, AI-powered resume analysis application that evaluates resumes against ATS standards, provides actionable score breakdowns, suggests bullet point rewrites, and roasts resumes with AI-generated insights.
 
 ---
 
-## 🚀 Features
+## 🛠️ Tech Stack
 
-### 📄 Resume Upload & Parsing
+### **Frontend**
+* **Framework & Build**: [React 19](https://react.dev/) + [Vite](https://vitejs.dev/)
+* **Routing**: [React Router DOM v7](https://reactrouter.com/)
+* **Styling**: [Tailwind CSS v4](https://tailwindcss.com/) + [Framer Motion](https://www.framer.com/motion/) + [Lucide React Icons](https://lucide.dev/)
+* **State & Data Fetching**: [TanStack Query v5 (React Query)](https://tanstack.com/query) + [Axios](https://axios-http.com/)
+* **Visualization & Reports**: [Recharts](https://recharts.org/) + [@react-pdf/renderer](https://react-pdf.org/)
+* **File Upload**: `react-dropzone`
 
-- Upload resumes in PDF format
-- Extract text automatically from uploaded resumes
-- Parse resumes into structured sections
-- Maintain multiple versions of a resume
-
-Supported resume sections include:
-
-- Personal Information
-- Professional Summary
-- Education
-- Experience
-- Skills
-- Projects
-
----
-
-### 🤖 AI-Powered Resume Analysis
-
-YOGYATA integrates Google Gemini AI to analyze resume content and provide actionable feedback.
-
-The AI evaluates:
-
-- ATS Score
-- Keywords
-- Resume Formatting
-- Impact
-- Clarity
-- Resume Strengths
-- Resume Issues
-- Missing Keywords
-- Bullet Point Quality
-
-Users can also specify a target job role to make the analysis more relevant to their desired position.
+### **Backend**
+* **Runtime & Framework**: [Node.js](https://nodejs.org/) (v20+) + [Express.js v5](https://expressjs.com/)
+* **Database & ORM**: [MongoDB](https://www.mongodb.com/) + [Mongoose v8](https://mongoosejs.com/)
+* **AI Engine**: [Google Gemini API](https://ai.google.dev/) (`@google/genai` / `@google/generative-ai`)
+* **Security & Auth**: JWT (`jsonwebtoken`), Password Hashing (`bcrypt`), Cookie Parser, CORS, Rate Limiting (`express-rate-limit`)
+* **Document Processing**: `pdf-parse` (PDF text extraction), `multer` (File upload handling), `diff` (Text comparisons)
+* **Validation & Tooling**: [Zod](https://zod.dev/), `morgan`, `dotenv`, `nodemon`
 
 ---
 
-### 📊 ATS Score & Breakdown
+## 📁 Project Structure
 
-The platform provides an overall ATS score along with a detailed score breakdown:
-
-- Keywords
-- Formatting
-- Impact
-- Clarity
-
-This allows users to understand exactly where their resume needs improvement.
-
----
-
-### ✍️ AI Bullet Point Rewriting
-
-YOGYATA identifies weak resume bullet points and generates improved versions that are:
-
-- Action-oriented
-- Measurable
-- ATS-friendly
-- Clear and concise
-- Professionally written
-
-Users can apply the recommended rewrites to create an improved resume version.
-
----
-
-### 🔄 Resume Version Management
-
-The platform supports resume versioning.
-
-Users can:
-
-- Create new resume versions
-- Compare different versions
-- Track changes
-- Apply AI-generated improvements
-- View previous versions
-- Monitor ATS score improvements
+```
+Yogyata/
+├── backend/                  # Express.js REST API & Gemini AI Service
+│   ├── src/
+│   │   ├── controllers/      # Route handlers (Auth, Resumes, Analytics)
+│   │   ├── models/           # Mongoose schemas (User, Resume)
+│   │   ├── routes/           # Express API endpoints
+│   │   ├── services/         # Gemini AI integration service
+│   │   └── server.js         # Entry point
+│   └── package.json
+│
+├── frontend/                 # Vite + React Frontend Application
+│   └── ai-resume-checker-ui-boilerplate-code/
+│       ├── src/
+│       │   ├── api/          # API client and endpoints
+│       │   ├── components/   # UI components (Landing, Dashboard, Analysis, UI)
+│       │   ├── pages/        # Page routes (Dashboard, Resumes, Insights, Auth)
+│       │   └── App.jsx
+│       └── package.json
+│
+└── README.md
+```
 
 ---
 
-### 📈 Analytics Dashboard
+## 🚀 Getting Started
 
-The dashboard provides insights into resume performance, including:
-
-- Average ATS Score
-- Best ATS Score
-- Score Evolution
-- Resume Performance
-- Analysis History
-- Common Resume Issues
-- Frequently Missing Keywords
-- Frequently Detected Keywords
+### Prerequisites
+* **Node.js**: `>= 20.x`
+* **MongoDB**: Local MongoDB instance or MongoDB Atlas Connection URI
+* **Google Gemini API Key**: [Get API Key](https://aistudio.google.com/)
 
 ---
 
-### 🔐 Authentication
+### 1. Backend Setup
 
-The application provides secure user authentication with:
+```bash
+cd backend
+npm install
+```
 
-- User Registration
-- User Login
-- User Logout
-- Password hashing using bcrypt
-- JWT-based authentication
-- HTTP cookies
-- Protected API routes
-- Authentication rate limiting
+Create a `.env` file in the `backend/` directory:
+```env
+NODE_ENV=development
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret_key
+JWT_EXPIRES_IN=7d
+COOKIE_NAME=arr_token
+CLIENT_ORIGIN=http://localhost:5173
+GEMINI_API_KEY=your_google_gemini_api_key
+GEMINI_MODEL=gemini-2.5-flash
+```
+
+Run the backend development server:
+```bash
+npm run dev
+```
 
 ---
 
-# 🏗️ System Architecture
+### 2. Frontend Setup
 
-```text
-                    ┌─────────────────────┐
-                    │     User / Browser  │
-                    └──────────┬──────────┘
-                               │
-                               ▼
-                    ┌─────────────────────┐
-                    │   React Frontend    │
-                    │       + Vite        │
-                    └──────────┬──────────┘
-                               │
-                         REST API / Axios
-                               │
-                               ▼
-                    ┌─────────────────────┐
-                    │   Express Backend   │
-                    │      Node.js        │
-                    └───────┬─────┬───────┘
-                            │     │
-              ┌─────────────┘     └──────────────┐
-              ▼                                  ▼
-      ┌─────────────────┐                ┌─────────────────┐
-      │    MongoDB      │                │   Gemini AI     │
-      │    Database     │                │    Analysis     │
-      └─────────────────┘                └─────────────────┘
-              │
-              ▼
-      Resume / Version /
-      Analysis / User Data
+```bash
+cd frontend/ai-resume-checker-ui-boilerplate-code
+npm install
+```
+
+Run the frontend development server:
+```bash
+npm run dev
+```
+
+The application will be accessible at `http://localhost:5173`.
